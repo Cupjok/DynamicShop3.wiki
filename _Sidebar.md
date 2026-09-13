@@ -2,17 +2,24 @@
 
 - [[Home]]
 - [[Installation]]
-- [[Configuration]]
+- [[Updating]]
 - [[Commands]]
 - [[Permissions]]
+- [[Configuration]]
 
-### Shop Management
+### Building shops
 
 - [[Creating and Editing Shops]]
 - [[Items and Pricing]]
 - [[Dynamic Pricing]]
+- [[Command Items]]
 - [[Shop Flags and Options]]
+- [[Sign Shops]]
 - [[Shop Rotation]]
+
+### Players
+
+- [[Selling and Quick Sell]]
 
 ### Economy
 

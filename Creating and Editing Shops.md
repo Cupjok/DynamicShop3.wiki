@@ -1,57 +1,53 @@
 # Creating and Editing Shops
 
-## Create a shop
+Everything here can be done in the GUI. You need `dshop.admin.shopedit`.
+
+## 1. Create the shop
 
 ```text
-/ds create <shopname> [permission]
+/ds createshop Farming
 ```
 
-Example:
+The shop is created **disabled**, with one example item, and opens right away. Enable it when it is ready: `/ds shop Farming enable true`.
 
-```text
-/ds create Farming
-```
+## 2. Add items from your inventory
 
-Open it with `/ds shop Farming`.
+1. Open the shop and **click an empty slot**. The item palette opens, showing your own inventory below it.
+2. **Click any item in your own inventory:**
+   - **Left-click**: the item settings open. Set the buy/sell price, median, stock and limits, then save. It is now a shop item.
+   - **Right-click**: the item is placed as a **decoration** (no price, not tradable). Good for borders and labels.
+3. You can also pick a material from the palette itself (search by name) instead of your inventory.
 
-## Add items
+The **whole item** is stored: name, lore, enchantments, custom model data, plugin data and every other component. A custom item from MMOItems, ItemsAdder or your own plugin keeps working and is matched exactly. See [[Items and Pricing]].
 
-The shop editor supports adding an item from a material name or from the item in your hand.
+From the command line, `/ds shop Farming addhand <value> <median> <stock>` does the same with the item in your hand.
 
-```text
-/ds shop Farming add DIAMOND 100 64 500
-/ds shop Farming addhand 100 64 500
-```
+## 3. Edit, move, remove
 
-The values represent the item's configured value/base price, recommended median, and stock. The extended form also accepts minimum and maximum values.
+In the shop GUI, as an admin:
 
-## Edit items
+| Click on a shop item | Result |
+|---|---|
+| Left-click | Trade view (the player view: buy/sell buttons) |
+| Shift + right-click | Item settings: prices, stock, limits, item type ([[Command Items]]) |
+| Right-click | Select the item for moving. Then right-click an empty slot to move it there |
+| Left-click a decoration | Toggle whether it shows its own name/lore |
 
-```text
-/ds shop Farming edit DIAMOND 100 64 500
-```
+Shift + right-click inside the trade view lets you type new values in chat.
 
-Use `editall` when the same change should be applied to many items.
+## 4. Shop settings
 
-## Shop structure
+Right-click the shop info button (the sign icon) to open the **shop settings**. There you set the currency ([[Economy and Currencies]]), permission, pages, background, shop hours, fluctuation, stock stabilization, the shop account, logs and flags ([[Shop Flags and Options]]).
 
-A shop can contain multiple pages. Page layout, background, item positions, maximum page count, and start-page behavior can be customized through the GUI/editor commands.
-
-## Copy, rename, merge
+## Copy, rename, merge, delete
 
 ```text
 /ds copyshop Farming Farming2
-/ds renameshop Farming FarmingOld
+/ds renameshop Farming Crops
 /ds mergeshop Farming Farming2
+/ds deleteshop Farming2
 ```
 
-Back up shop data before large structural changes.
+## Start page
 
-## Enable/disable
-
-```text
-/ds shop Farming enable false
-/ds shop Farming enable true
-```
-
-A disabled shop remains configured but cannot be used normally until re-enabled.
+`/ds` can open a **start page**, a menu of buttons that open shops or run commands. Admins edit it in the GUI: click an empty button slot, then click an item in your inventory to use it as the button icon.

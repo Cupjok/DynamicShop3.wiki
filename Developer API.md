@@ -1,35 +1,31 @@
 # Developer API
 
-DynamicShop3 exposes the `DynaShopAPI` class for integrations that need to interact with shop data.
+Other plugins can use `me.sat7.dynamicshop.DynaShopAPI` (add `softdepend: [DynamicShop]` to your `plugin.yml`).
 
-## Useful capabilities
+## What it offers
 
-The API includes methods for opening shop interfaces, querying shop names, reading the configured currency, and retrieving current buy/sell prices for items.
+- Open GUIs: a shop, the start page, quick sell, item/shop settings.
+- Shops: list shop names (`getShops()`), check a name (`validateShopName`), the currency of a shop, whether a shop is a Jobs points shop.
+- Prices and stock for an item in a shop: `getBuyPrice`, `getSellPrice`, `getStock`, `getMedian`, and the tax rate.
+- Find the best shop: `FindTheBestShopToSell`, `FindTheBestShopToBuy`.
+- Quick sell for a player: `QuickSell(player, itemStack, …)`. The same rules as `/sell` apply: only items a shop buys, and never for a payout of 0.
 
-Examples of available concepts include:
+Use the API instead of reading or writing shop YAML files. Everything else is internal and can change.
 
-- Open a shop for a player
-- Open the currency selector
-- Open the rotation editor
-- Get a shop's current buy price
-- Get a shop's current sell price
-- Get the configured shop currency
-- Enumerate configured shop names
+## Events
 
-## Price lookup
+`me.sat7.dynamicshop.events.ShopBuySellEvent` is called after every buy and sell. It carries the shop, item, player, old/new buy and sell price, old/new stock and the median.
 
-The API provides current-price methods that calculate the price from the shop's current state rather than requiring another plugin to duplicate DynamicShop3's pricing logic.
+## Building from source
 
-## Integration guidance
+```text
+mvn clean package        target/DynamicShop-<version>.jar
+mvn test
+```
 
-Use the public API instead of reading internal YAML files when possible. Treat internal implementation classes as unstable and avoid depending on private fields.
-
-For economy integrations, use the integration's public API and let DynamicShop3 handle its transaction flow rather than directly modifying shop state.
-
-## Source development
-
-Current source builds use Maven and Java 25+ with the Paper 26.2 API. The repository also contains tests for transaction behavior, MultiCurrency handling, and shop-name formatting.
-
-Before submitting changes, run the project's test suite and verify behavior on the target Paper/Purpur/Folia environment.
+- Needs **JDK 25+** to build, because the bundled MultiCurrency API is Java 25 bytecode. The jar it produces is Java 21 and is compiled against the Minecraft 1.21 API.
+- `mvn -Pcompat-26 compile` compiles against the newest API, to catch removed methods.
+- `tools/api-kind-check.py` checks the built jar for API calls that break between versions.
+- `tools/compat-matrix/` starts real test servers for many versions (with an optional GUI bot). See its `run-matrix.sh`.
 
 Repository: https://github.com/Cupjok/DynamicShop3

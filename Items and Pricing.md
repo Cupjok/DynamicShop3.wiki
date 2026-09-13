@@ -28,16 +28,26 @@ The editor can calculate recommended values using the configured player-count se
 
 ## Bulk editing
 
-`editall` can modify fields using arithmetic operators such as `<=`, `+`, `-`, `*`, and `/`.
+`editall` changes one field on every item of a shop. Fields: `purchaseValue`, `salesValue`, `valueMin`, `valueMax`, `median`, `stock`, `max stock`, `discount`. Operators: `<=` (set to), `+`, `-`, `*`, `/`.
 
-Example:
+Example, raising every buy price by 10%:
 
 ```text
-/ds shop Farming editall value * 1.10
+/ds shop Farming editall purchaseValue * 1.1
 ```
 
-Always test bulk changes on a backup or staging server first.
+Test bulk changes on a backup or a test server first.
 
-## Item metadata
+## Full item data (NBT)
 
-DynamicShop3 can preserve configurable item names, lore, and tooltip-related metadata for decorative or customized shop items. Use the item editor rather than relying only on material names when custom item data matters.
+When you add an item from your inventory (GUI) or with `addhand`, the **whole item** is stored in the shop file: custom name, lore, enchantments, custom model data, attributes, plugin data (PersistentDataContainer, e.g. MMOItems or ItemsAdder) and every other component.
+
+- Players who buy it get exactly that item.
+- Selling back (trade view, quick sell, `/sell`) only accepts the **exact same item**. A plain diamond does not match a renamed diamond, and the other way round.
+- `add <material>` from the console stores a plain item without extra data.
+
+Decorations (right-click from the palette) can also show their own name and lore. Left-click a decoration in the shop to toggle this.
+
+## Sell price 0
+
+A sell price of 0 does **not** mean "not buying": the price is raised to the minimum value (0.0001), and quick sell refuses payouts that round to 0. To stop a shop buying an item, set it to **buy only**.

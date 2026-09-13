@@ -1,31 +1,32 @@
 # Folia and Platform Support
 
-DynamicShop3 declares Folia support and is intended for Paper-family servers.
+One DynamicShop jar runs on **every Minecraft version from 1.21 to 26.2**, on Paper, Purpur and Folia (from 3.122.0).
 
-## Supported platforms
+## Tested versions (3.122.0)
 
-- Paper
-- Purpur
-- Folia
+Each version was started on a real server with this jar and a Vault economy. The console created a shop, added items, enabled it and reloaded the plugin. Then a bot joined, opened the shop and the trade view, bought, sold, used `/sell all` and opened the start page.
 
-The project currently targets Minecraft 1.16.5–26.2. Runtime Java support is Java 21+, while current source builds require Java 25+.
+| Platform | Versions | Result |
+|---|---|---|
+| Paper | 1.21, 1.21.1, 1.21.3, 1.21.4, 1.21.5, 1.21.6, 1.21.7, 1.21.8, 1.21.9, 1.21.10, 1.21.11, 26.1.1, 26.1.2, 26.2 | ✅ |
+| Purpur | 1.21.1, 1.21.11, 26.1.2 | ✅ |
+| Folia | 1.21.4, 1.21.11, 26.1.2, 26.2 | ✅ |
 
-## Folia deployment
+Older Minecraft versions (1.20.x and below) are not supported. Releases 3.22.0 – 3.121.1 only loaded on 26.2.
 
-Use a recent supported Folia build and test the complete plugin stack. Economy and integration plugins also need to be compatible with your server platform.
+## Java
 
-Avoid assuming that every Vault, PlayerPoints, Jobs Reborn, or other dependency is Folia-safe simply because DynamicShop3 itself is Folia-supported.
+Use the Java version your Minecraft version needs: Java 21 for 1.21.x, Java 25+ for 26.x. The plugin itself only needs Java 21.
 
-## Scheduling
+## Folia
 
-The codebase uses scheduler utilities to abstract server scheduling. This is important for Folia's region/thread model.
+- DynamicShop declares `folia-supported: true` and uses the region, entity, global and async schedulers everywhere.
+- Your other plugins must support Folia too. Folia refuses to load plugins that do not, including the original Vault. Use **VaultUnlocked** and a Folia-capable economy plugin.
+- MultiCurrency does not support Folia, so MultiCurrency shops are Paper/Purpur only.
 
-## Migration checklist
+## Checklist before going live
 
 1. Back up `plugins/DynamicShop/`.
-2. Test on a staging Folia server.
-3. Verify shop GUI interaction.
-4. Test buy and sell transactions.
-5. Test each enabled currency integration.
-6. Verify logs, backups, rotations, and commands.
-7. Only then migrate production traffic.
+2. Test on a copy of your server with your real plugin set.
+3. Open a shop, buy, sell, use `/sell all` and quick sell, with every currency you use.
+4. Check the console for errors.

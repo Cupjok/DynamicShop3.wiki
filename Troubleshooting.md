@@ -1,31 +1,44 @@
 # Troubleshooting
 
-## Shop does not open
+## DynamicShop disables itself at startup
 
-Check that the plugin loaded without errors, the shop exists, the shop is enabled, and the player has the required permission.
+`Disabled due to no Vault dependency found!` means no economy is registered with Vault. Install an economy plugin (EssentialsX, CMI, zEssentials, …) and make sure it hooks into Vault. On Folia, use VaultUnlocked.
 
-## Currency is unavailable
+## The plugin does not load at all
 
-Confirm the dependency is installed and loaded, then check that the intended currency exists. For Vault, verify that an economy provider is actually registered through Vault.
+- Minecraft older than 1.21 is not supported.
+- `UnsupportedClassVersionError` means the server's Java is too old. Use Java 21+ for 1.21.x and Java 25+ for 26.x.
 
-## Prices look unexpected
+## `/sell all` does something else, or opens another plugin's menu
 
-Review the item's value, median, stock, minimum/maximum values, discount, fluctuation, and stock-stabilization settings. Check whether recent trading volume changed the price.
+Another plugin also registered `/sell` (for example a sell-multiplier or another shop plugin). Use `/dynamicshop:sell all`, or remove or rename the other plugin's command.
 
-## Items are missing
+## `/sell all` leaves items behind
 
-Check page/rotation state, item enablement, shop flags, permissions, and shop hours. Reload after external YAML changes.
+This is intended. Only items that an **enabled** shop buys are sold, and only when the payout is more than 0. See [[Selling and Quick Sell]]. Check that:
 
-## `/sell` does not work
+- the shop is enabled and the player has its permission,
+- the item is not "buy only" and is not a command item,
+- the shop's sell price is not 0 and the delivery charge does not eat the whole price ("The sale price is too low to be paid out"),
+- the shop has not reached its max stock or the player's sell limit,
+- the item really is the same item. Custom items are matched with their full data.
 
-Check `dshop.sell`, the sell/buy mode of the item, inventory contents, and the selected currency/economy provider.
+## A shop does not open
 
-## MultiCurrency transaction recovery
+Check that the shop exists and is enabled, the player has the permission, the shop is open (shop hours), and a local/sign shop is used at its location.
 
-If a server stops during a MultiCurrency transaction, do not manually edit transaction data. Restart normally and allow the plugin's recovery path to process unfinished orders.
+## A shop file was not loaded
 
-## After upgrading
+A YAML typo in a shop or config file is never overwritten. The console names the file, and a `.broken-<time>` copy is kept. Fix the typo and run `/ds reload`. See [[Logs and Backups]].
 
-Test a representative buy, sell, quick-sell, currency selection, GUI navigation, and reload. Compare logs with the previous version if behavior changed.
+## Prices look wrong
 
-When reporting a bug, include the DynamicShop3 version, Minecraft/server version, Java version, relevant integration versions, exact command/action, and the relevant console error.
+Check the item's value, median, stock, min/max, discount and tax, plus fluctuation and stock stabilization. See [[Dynamic Pricing]]. Stock `0` or median `0` means a fixed price.
+
+## MultiCurrency: an order is "pending"
+
+Do not edit the journal by hand. Restart normally: unfinished orders are resolved automatically and never double-charged. See [[MultiCurrency]].
+
+## Reporting a bug
+
+Include: DynamicShop version, server software and Minecraft version, Java version, other plugins involved, what you did, and the full console error.
